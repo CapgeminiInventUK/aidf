@@ -1,0 +1,357 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Case Study Template</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Schibsted+Grotesk:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0e0e0c;--ink2:#3d3d42;--ink3:#6e6e73;--line:#e4e4e4;
+  --blue:#526ea2;--blue-t:#e9edf8;--sand:#eeefe9;--paper:#fafafa;--white:#fff;
+  --navy:#0a1226;--g-thumb:linear-gradient(135deg,#526ea2,#3a5683 35%,#1d3a4a 70%,#0f2327);
+  --maxw:1280px;--gut:80px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--white);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{display:block;max-width:100%}
+
+/* ===== Type system (matches Figma "Case study · Type system") ===== */
+.t-title{font-weight:600;font-size:clamp(40px,5.2vw,64px);line-height:1.02;letter-spacing:-.03em}
+.t-standfirst{font-size:20px;line-height:1.5;color:var(--ink2)}
+.t-heading{font-weight:600;font-size:32px;line-height:1.25;letter-spacing:-.03em}
+.t-body{font-size:19px;line-height:1.65;color:var(--ink2)}
+.t-list{font-size:19px;line-height:1.6;color:var(--ink2)}
+.t-quote{font-size:28px;line-height:1.35;color:var(--ink)}
+.t-attr,.t-statlabel{font-weight:500;font-size:15px;line-height:1.6;color:var(--ink3)}
+.t-stat{font-size:48px;line-height:1.04;letter-spacing:-.03em}
+.t-caption{font-size:14px;line-height:1.6;color:var(--ink3)}
+.t-metav{font-weight:500;font-size:18px;line-height:1.6}
+.t-metal{font-weight:500;font-size:14px;line-height:1.6;color:var(--ink3)}
+
+/* ===== Nav ===== */
+.nav{position:sticky;top:0;z-index:20;min-height:61px;display:flex;align-items:center;justify-content:space-between;padding:13px clamp(20px,5.5vw,80px);
+  background:#040C24;box-shadow:0 6px 18px rgba(4,12,36,.18);color:#fff}
+.brand{display:flex;align-items:center;gap:14px;text-decoration:none}
+.brand b{font-weight:700;font-size:17px;line-height:1.55;letter-spacing:-.02em}
+.brand i{width:1px;height:15px;background:rgba(255,255,255,.3)}
+.brand .cgi{height:13px;width:auto;display:block}
+.footer .brand .cgi{height:15px}
+@media (max-width:480px){.nav .brand i,.nav .brand .cgi{display:none}}
+.nav ul{display:flex;gap:6px;list-style:none;align-items:center}
+.nav ul a{font-weight:500;font-size:15px;line-height:1.55;text-decoration:none;padding:6px 12px;border-radius:999px;color:rgba(255,255,255,.78);transition:color .2s}
+.nav ul a:hover{color:#fff}
+.nav .cta{background:#fff;color:#0E0E0C;font-weight:600;font-size:13px;padding:8px 16px;margin-left:14px}
+.nav .cta:hover{background:#E4E6EC;color:#0E0E0C}
+.nav::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;pointer-events:none;opacity:.42;background:linear-gradient(90deg,rgba(112,140,233,.5) 0%,rgba(112,140,233,.5) 14%,rgba(174,184,218,.55) 26%,rgba(112,140,233,.5) 38%,rgba(60,70,126,.5) 50%,rgba(112,140,233,.5) 62%,rgba(228,232,244,.55) 76%,rgba(112,140,233,.5) 88%,rgba(112,140,233,.5) 100%);background-size:100vw 1px;background-repeat:repeat-x;animation:sheen 48s linear infinite}
+@keyframes sheen{from{background-position:0 0}to{background-position:-100vw 0}}
+@media (prefers-reduced-motion:reduce){.nav::after{animation:none}}
+.menu-btn{display:none;background:none;border:0;color:#fff;width:44px;height:44px;margin-right:-10px;padding:0;cursor:pointer;position:relative}
+.menu-btn i{position:absolute;left:12px;right:12px;top:50%;height:1.75px;border-radius:2px;background:currentColor;transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .2s}
+.menu-btn i:nth-child(1){transform:translateY(-6px)}.menu-btn i:nth-child(3){transform:translateY(6px)}
+.nav.open .menu-btn i:nth-child(1){transform:rotate(45deg)}.nav.open .menu-btn i:nth-child(2){opacity:0}.nav.open .menu-btn i:nth-child(3){transform:rotate(-45deg)}
+@media (max-width:1020px){
+  .menu-btn{display:block}
+  .nav ul{display:none}
+  .nav.open ul{display:flex;flex-direction:column;align-items:flex-start;gap:6px;position:absolute;left:0;right:0;top:100%;padding:12px clamp(20px,5.5vw,80px) 24px;background:#040C24;box-shadow:0 12px 24px rgba(4,12,36,.25)}
+  .nav.open ul a{font-size:17px;display:inline-block}
+  .nav.open ul li:last-child{width:100%;margin-top:10px;padding-top:16px;border-top:1px solid rgba(255,255,255,.12)}
+  .nav.open .cta{margin-left:0;display:inline-flex;font-size:15px;line-height:1.1;padding:12px 16px 12px 22px}
+}
+
+/* ===== Header ===== */
+.wrap{max-width:calc(var(--maxw) + var(--gut)*2);margin:0 auto;padding:0 var(--gut)}
+.header{padding:56px 0 80px}
+.back{display:inline-flex;gap:8px;font-weight:500;font-size:16px;line-height:1.6;color:var(--ink3);text-decoration:none;margin-bottom:24px}
+.back:hover{color:var(--ink)}
+.banner{display:grid;grid-template-columns:1fr 1.2fr;gap:64px;align-items:start}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.tag{font-weight:500;font-size:13px;line-height:1;padding:11px 14px;border-radius:999px;background:var(--white);border:1px solid var(--line);color:#1f1c17}
+.tag:nth-child(1){background:var(--sand);border-color:transparent}
+.tag.status{background:var(--blue-t);border-color:transparent}
+.banner .t-title{margin-bottom:24px}
+.meta{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;column-gap:48px;row-gap:20px;margin-top:32px;padding-top:28px;border-top:1px solid var(--line)}
+.meta div{display:flex;flex-direction:column}
+.hero-visual{aspect-ratio:824/560;border-radius:24px;overflow:hidden;background:var(--g-thumb);display:grid;place-items:center;position:relative}
+.hero-visual img{width:100%;height:100%;object-fit:cover}
+.hero-visual .ph{color:rgba(255,255,255,.75);font-weight:500;font-size:13px}
+
+/* ===== Body ===== */
+.body{background:var(--paper);padding:80px 0 96px}
+.body .wrap{display:grid;grid-template-columns:220px minmax(0,720px);gap:96px}
+.toc{position:sticky;top:101px;align-self:start}
+.toc h4{font-weight:600;font-size:13px;line-height:1.6;color:var(--ink3);margin-bottom:12px}
+.toc a{display:block;font-size:15px;line-height:1.6;color:var(--ink3);text-decoration:none;padding:2px 0 2px 12px;border-left:2px solid var(--line);margin-bottom:12px}
+.toc a.on{color:var(--ink);font-weight:600;border-color:var(--ink)}
+.sec{padding:0 0 56px;margin-bottom:56px;border-bottom:1px solid var(--line);scroll-margin-top:101px}
+.sec:last-child{border:0;margin:0;padding:0}
+.sec .t-heading{margin-bottom:24px}
+.sec > * + *{margin-top:20px}
+.sec .t-heading + *{margin-top:0}
+.sec ul{list-style:none}
+.sec li{position:relative;padding-left:22px;margin-bottom:10px}
+.sec li::before{content:"";position:absolute;left:0;top:.7em;width:8px;height:8px;border-radius:50%;background:var(--blue)}
+blockquote{border-left:2px solid var(--blue);padding:4px 0 4px 24px;margin:36px 0!important}
+blockquote .t-attr{margin-top:12px}
+figure{margin:32px 0!important}
+figure .frame{aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:var(--blue-t);display:grid;place-items:center}
+figure .frame img{width:100%;height:100%;object-fit:cover}
+figure figcaption{margin-top:12px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;margin:32px 0!important}
+.stat{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;display:flex;flex-direction:column;gap:6px}
+.team{display:flex;align-items:center;gap:12px;margin-top:32px!important}
+.avs{display:flex}
+.av{width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,#526ea2,#1f335c);color:#fff;font-size:12px;font-weight:600;display:grid;place-items:center;margin-right:12px}
+
+/* ===== More from the Lab ===== */
+.more{background:var(--paper);border-top:1px solid var(--line);padding:96px 0 120px}
+.more h2{font-weight:600;font-size:32px;letter-spacing:-.03em;margin-bottom:40px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:#fff;border-radius:24px;padding:12px 12px 28px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 24px rgba(15,25,50,.06);display:flex;flex-direction:column;text-decoration:none}
+.card .thumb{aspect-ratio:386/220;border-radius:14px;overflow:hidden;background:var(--g-thumb)}
+.card .thumb img{width:100%;height:100%;object-fit:cover}
+.card .in{padding:20px 12px 0;display:flex;flex-direction:column;gap:10px;flex:1}
+.card .ctags{display:flex;gap:6px;flex-wrap:wrap}
+.card .ctag{font-weight:500;font-size:13px;line-height:1;padding:7px 12px;border-radius:999px;background:#fffdf8;border:1px solid #e2dacb}
+.card .ctag:first-child{background:#f3dfd3;border-color:transparent}
+.card h3{font-family:"Schibsted Grotesk",Inter,sans-serif;font-weight:500;font-size:24px;line-height:1.12;letter-spacing:-.025em;color:#1d1d1f}
+.card .cmeta{font-weight:500;font-size:15px;line-height:1.45;color:#1d1d1f}
+.card .btn{margin-top:auto;align-self:flex-start;display:inline-flex;gap:8px;background:#1d1d1f;color:#fff;border-radius:999px;font-weight:600;font-size:15px;padding:12px 18px 12px 20px}
+.card:hover .btn{background:#000}
+
+/* ===== Footer ===== */
+.footer{background:radial-gradient(120% 140% at 50% 160%,#fff6e4 0%,#f4ce96 14%,#cd966e 24%,#5a6082 40%,#1f3c64 58%,#0a1226 78%);padding:36px 0 130px;color:#fff}
+.footer .wrap{display:flex;justify-content:space-between;align-items:center}
+.footer nav{display:flex;gap:28px;font-size:14px;line-height:1.4;opacity:.75}
+.footer nav a{text-decoration:none}
+
+/* ===== Responsive ===== */
+@media (max-width:1100px){:root{--gut:40px}.banner{grid-template-columns:1fr;gap:40px}.body .wrap{grid-template-columns:1fr;gap:0}.toc{display:none}.cards{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){:root{--gut:16px}.meta{grid-template-columns:1fr 1fr;column-gap:24px}.cards{grid-template-columns:1fr}.t-quote{font-size:23px}.t-heading{font-size:27px}.t-body,.t-list{font-size:17px}.footer .wrap{flex-direction:column;gap:20px;align-items:flex-start}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="/" aria-label="AI&amp;DF, developed by Capgemini Invent. Home"><b>AI&amp;DF</b><i></i><svg class="cgi" role="img" aria-label="Capgemini Invent" focusable="false" width="105" height="16" viewBox="0 0 105 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="cgi-mask-nav" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="100" y="2" width="5" height="9">
+<path d="M100.68 2.05176H104.667V10.6803H100.68V2.05176Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+</mask>
+<g mask="url(#cgi-mask-nav)">
+<path d="M101.331 2.1929L102.183 2.05176L102.182 4.06926L104.491 4.06996L104.491 4.60841C104.491 4.97787 104.192 5.27728 103.824 5.2771L102.182 5.27659L102.181 7.92837C102.181 8.45143 102.264 8.82504 102.429 9.04903C102.595 9.27303 102.876 9.38528 103.273 9.38546C103.546 9.38546 103.788 9.35674 103.999 9.29863C104.21 9.24051 104.378 9.18654 104.502 9.1369L104.656 9.87807C104.713 10.1541 104.547 10.4274 104.276 10.5035L104.067 10.5623C103.786 10.641 103.454 10.6803 103.074 10.6803C102.611 10.6801 102.224 10.6179 101.914 10.4931C101.603 10.3684 101.357 10.1879 101.175 9.95141C100.993 9.71462 100.865 9.42818 100.791 9.0921C100.717 8.75585 100.68 8.37221 100.68 7.9403L100.681 2.96105C100.681 2.58 100.956 2.255 101.331 2.1929" fill-rule="evenodd" clip-rule="evenodd" fill="#FFFFFF"/>
+</g>
+<path d="M92.4508 6.63532C92.4508 6.42862 92.4218 6.23213 92.3642 6.04601C92.3066 5.8599 92.2223 5.69852 92.1109 5.56222C91.9994 5.42557 91.8635 5.31816 91.703 5.23946C91.5423 5.16076 91.3502 5.12132 91.1278 5.12132C90.8967 5.12115 90.6948 5.16456 90.5215 5.25157C90.3486 5.33823 90.2021 5.45187 90.0824 5.59249C89.9631 5.73329 89.8701 5.89449 89.8041 6.07628C89.7379 6.25842 89.6929 6.44453 89.6681 6.63445L92.4508 6.63532ZM88.1094 7.30401C88.1095 6.73322 88.1944 6.23299 88.363 5.80282C88.5323 5.37282 88.7573 5.01512 89.0377 4.72989C89.3179 4.4445 89.6398 4.22967 90.0027 4.08489C90.3655 3.94064 90.7364 3.86799 91.1159 3.86816C92.0064 3.86834 92.7006 4.14595 93.1993 4.70014C93.6981 5.25451 93.9476 6.08182 93.9472 7.18173C93.9472 7.26458 93.945 7.35763 93.9407 7.46072C93.9364 7.56433 93.9303 7.65739 93.9224 7.7399L89.6551 7.73868C89.6962 8.25984 89.8796 8.6632 90.2052 8.9486C90.5307 9.23417 91.0028 9.37687 91.6213 9.37704C91.9839 9.37722 92.3159 9.34418 92.6166 9.27828C92.692 9.26167 92.7634 9.24472 92.8306 9.22777C93.1018 9.15893 93.3725 9.34453 93.4172 9.62179L93.5256 10.2957C93.4432 10.3372 93.3298 10.3806 93.1855 10.4259C93.0411 10.4714 92.8763 10.5128 92.6908 10.5498C92.5053 10.587 92.3052 10.6179 92.0908 10.6427C91.8761 10.6676 91.6578 10.6797 91.4354 10.6797C90.8666 10.6795 90.3719 10.5946 89.9512 10.4249C89.5306 10.2554 89.1846 10.0196 88.9125 9.71745C88.6404 9.41562 88.4385 9.05982 88.307 8.65023C88.1751 8.24081 88.1092 7.7923 88.1094 7.30401V7.30401Z" fill-rule="evenodd" clip-rule="evenodd" fill="#FFFFFF"/>
+<path d="M75.6503 2.19299C75.6502 2.47511 75.559 2.6991 75.3771 2.86515C75.195 3.0312 74.9798 3.11388 74.7315 3.11388C74.4753 3.11371 74.2556 3.03085 74.0737 2.8648C73.892 2.69858 73.8008 2.47459 73.8008 2.1923C73.801 1.90171 73.8923 1.67374 74.0741 1.50769C74.2561 1.34164 74.4758 1.25862 74.732 1.25879C74.9803 1.25879 75.1955 1.34199 75.3774 1.50804C75.5593 1.67426 75.6503 1.90223 75.6503 2.19299" fill-rule="evenodd" clip-rule="evenodd" fill="#FFFFFF"/>
+<path d="M75.4874 10.6096H75.0679C74.4703 10.6094 73.9862 10.123 73.9863 9.52368L73.9879 4.09766L74.4977 4.09783C75.0452 4.098 75.4892 4.5434 75.489 5.09275L75.4874 10.6096" fill-rule="evenodd" clip-rule="evenodd" fill="#FFFFFF"/>
+<path d="M87.1157 4.10271C86.7139 4.10254 86.6079 4.31443 86.4444 4.75705L85.1704 8.43419L83.8428 4.82693C83.6793 4.35265 83.5493 4.10548 83.1476 4.10565L82.4058 4.10254L82.0391 4.10583L84.2876 9.9577C84.4947 10.3964 84.6304 10.6091 85.0323 10.6089L85.7835 10.603L88.2535 4.10358L87.1157 4.10271" fill-rule="evenodd" clip-rule="evenodd" fill="#FFFFFF"/>
+<path d="M81.7196 5.71787C81.6326 5.34737 81.4831 5.03066 81.2715 4.76827C81.0598 4.50588 80.7753 4.30195 80.4182 4.15613C80.0611 4.01049 79.6171 3.9375 79.0857 3.9375C78.5211 3.9375 78.0064 3.97503 77.5415 4.04993C77.0765 4.125 76.6986 4.20404 76.4082 4.28742V9.93969C76.408 10.309 76.7065 10.6087 77.0748 10.6087H77.0848V10.6089H77.9152V5.33664C78.0148 5.32021 78.1683 5.29928 78.3759 5.27437C78.5833 5.24929 78.7826 5.23684 78.9737 5.23684C79.2309 5.23684 79.4487 5.2723 79.6275 5.34304C79.8059 5.41379 79.947 5.52639 80.0509 5.68033C80.1546 5.83445 80.2294 6.03457 80.2751 6.28001C80.3206 6.52563 80.3437 6.82348 80.3437 7.17323V9.77277H80.3442V9.93969C80.3441 10.309 80.6425 10.6087 81.0108 10.6087V10.6089H81.8505V6.93591C81.8505 6.4945 81.8069 6.08854 81.7196 5.71787" fill-rule="evenodd" clip-rule="evenodd" fill="#FFFFFF"/>
+<path d="M99.919 5.71787C99.832 5.34737 99.6825 5.03066 99.4707 4.76827C99.2592 4.50588 98.9745 4.30195 98.6176 4.15613C98.2605 4.01049 97.8165 3.9375 97.2851 3.9375C96.7203 3.9375 96.2058 3.97503 95.7409 4.04993C95.2757 4.125 94.898 4.20404 94.6074 4.28742V9.93969C94.6072 10.309 94.9059 10.6087 95.274 10.6087H95.2842V10.6089H96.1146V5.33664C96.2142 5.32021 96.3675 5.29928 96.5751 5.27437C96.7827 5.24929 96.982 5.23684 97.1729 5.23684C97.4301 5.23684 97.6482 5.2723 97.8269 5.34304C98.0052 5.41379 98.1464 5.52639 98.2502 5.68033C98.354 5.83445 98.4286 6.03457 98.4745 6.28001C98.52 6.52563 98.5429 6.82348 98.5429 7.17323V9.77277H98.5435V9.93969C98.5433 10.309 98.8419 10.6087 99.2102 10.6087V10.6089H100.05V6.93591C100.05 6.4945 100.006 6.08854 99.919 5.71787" fill-rule="evenodd" clip-rule="evenodd" fill="#FFFFFF"/>
+<path d="M68.7948 9.57525C70.3638 9.57525 71.5764 8.29343 71.5915 6.77391C71.4822 6.11017 71.2507 4.88281 69.5317 4.88281C67.6529 4.88281 67.0295 7.51514 65.4986 9.21158C65.375 10.177 64.4647 11.0405 63.3262 11.186C63.6052 11.4781 64.2251 11.6359 64.9657 11.6359C66.3203 11.6359 67.9614 11.2271 68.8196 10.3778C67.6741 10.3925 66.9373 9.65519 66.8651 8.63269C67.4243 9.31119 68.055 9.57525 68.7948 9.57525" fill-rule="evenodd" clip-rule="evenodd" fill="#FFFFFF"/>
+<mask id="mask1_368_4008" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="59" height="16">
+<path d="M0 0.199219H58.1926V16H0V0.199219Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+</mask>
+<g mask="url(#mask1_368_4008)">
+<path d="M29.5464 4.82806C30.0258 4.82806 30.3009 5.26974 30.2532 5.90555C30.1973 6.65187 29.6556 7.50483 28.7137 8.17666C28.2208 6.77397 28.5875 4.82806 29.5464 4.82806M23.1354 14.9573C22.6421 14.9573 22.3818 14.4889 22.3818 13.9577C22.3818 12.5284 23.4289 11.7698 24.7196 11.1185C24.6602 14.2433 23.9365 14.9573 23.1354 14.9573M56.7393 5.38727C56.7393 4.55117 56.6893 3.99284 56.1432 3.99284C55.8945 3.99284 55.7735 4.0415 55.5551 4.11459C55.7485 6.94123 55.1109 9.43019 54.3337 9.43019C53.3138 9.43019 53.823 3.37213 51.6614 3.37213C49.6695 3.37213 49.3834 8.20776 49.1575 8.20776C49.0027 8.20776 48.9794 6.93806 48.9873 5.9702C49.0712 5.50586 49.1156 5.0893 49.1156 4.77289C49.1156 4.3226 48.9336 3.54343 47.9134 3.93293C47.9493 7.39063 47.2579 9.48131 46.4807 9.48131C45.339 9.48131 45.327 6.34582 45.327 5.48126C45.327 4.63761 45.3875 3.5097 44.1368 3.91149C43.9494 6.92822 43.1614 9.20443 42.6644 9.20443C41.9222 9.20443 42.0716 3.99354 40.4673 3.99354C39.027 3.99354 38.5812 8.92878 38.281 8.92878C37.743 8.92878 38.4485 3.37213 36.3671 3.37213C35.2755 3.37213 34.8414 5.22792 34.4139 7.30384C34.3308 7.70687 34.2435 7.71847 34.2297 7.26484C34.2184 6.89151 34.2155 6.47952 34.2195 6.10144C34.745 4.01427 34.1036 3.24336 33.139 3.79976C33.4501 7.65083 31.6866 9.53367 30.3326 9.53367C29.8432 9.53367 29.4591 9.32513 29.1716 8.99554C30.7945 7.99869 31.5157 6.85321 31.5157 5.73583C31.5157 4.52306 30.8215 3.82506 29.6672 3.82506C28.0573 3.82506 27.1571 5.48689 27.1571 6.89853C27.1571 7.65838 27.2982 8.30439 27.5319 8.83637C26.9788 9.10095 26.4568 9.32952 25.9717 9.55194C25.93 8.09865 25.7659 6.57246 25.6411 5.16503C24.7846 4.92925 24.5346 5.34177 24.468 6.10671C24.3162 7.85058 23.6713 8.93352 23.1014 8.93352C22.6723 8.93352 22.4107 8.41032 22.3792 7.85357C22.22 5.05786 24.4847 4.28026 25.669 4.68505C25.9153 4.06944 25.645 3.62495 24.5767 3.62495C23.2809 3.62495 22.3119 4.41449 21.6017 5.4261C21.1276 6.10162 20.5801 6.58036 19.8523 7.15961C19.8709 6.99235 19.8805 6.82615 19.8805 6.66259C19.8805 4.69032 18.815 3.82506 17.7973 3.82506C16.9548 3.82506 16.4252 4.33192 16.1186 5.10758C16.0427 4.32963 15.8883 3.99354 15.4365 3.99354C15.2421 3.99354 14.9748 4.04853 14.6861 4.18803C14.8179 4.62321 14.8696 5.58615 14.8696 6.22073C14.8696 8.59181 14.1917 9.65454 13.5395 9.65454C12.7937 9.65454 12.6756 6.84214 12.6134 5.7476C12.5173 5.71458 12.4119 5.68032 12.248 5.68032C11.5738 5.68032 11.486 6.58809 11.3197 7.42278C11.1354 8.3469 10.6036 9.51048 9.81666 9.51048C9.34126 9.51048 9.0443 9.05018 9.00661 8.22392C8.92966 6.54751 10.321 4.56101 12.4987 5.17873C12.7843 4.51112 12.3364 4.00268 11.4326 4.00268C9.84103 4.00268 8.52525 5.19682 7.95185 6.60988C7.36898 7.90452 6.34893 9.80686 4.27463 9.80686C2.80984 9.80686 1.68917 8.52768 1.68917 5.84072C1.68917 3.52463 3.14607 1.3245 4.70025 1.3245C5.78762 1.3245 6.0397 2.39637 5.94381 3.40235C6.50617 3.85615 7.43069 3.43485 7.43069 2.30255C7.43069 1.52215 6.79839 0.199219 4.7581 0.199219C2.23171 0.199219 0 2.72297 0 6.04118C0 9.25275 1.62694 11.1512 3.92929 11.1512C5.38199 11.1512 6.75281 10.3206 7.69907 8.78717C7.9366 10.1294 8.84902 10.6941 9.53286 10.6941C10.6399 10.6941 11.3628 9.97623 11.7574 9.00397C12.004 9.97816 12.5241 10.6976 13.3868 10.6976C13.9951 10.6976 14.4694 10.3894 14.827 9.89365C14.6856 13.2784 14.5062 15.4362 16.502 15.0113C16.1936 14.0495 16.0953 12.2972 16.0953 10.7247C16.0953 6.42049 16.8037 5.0041 17.6916 5.0041C18.3347 5.0041 18.5428 5.82614 18.5428 6.70247C18.5428 7.17208 18.4983 7.71126 18.3792 8.19897C17.2871 8.88784 16.4163 9.43212 16.4163 10.1243C16.4163 10.6716 16.8209 10.7225 17.1716 10.7225C18.0101 10.7225 19.0177 9.89875 19.5751 8.34374C20.0623 8.04841 20.5508 7.70968 21.0185 7.24885C21.0024 7.40645 20.9933 7.56579 20.9933 7.7269C20.9933 9.27102 21.668 10.2027 22.744 10.2027C23.587 10.2027 24.2196 9.60412 24.6658 8.70618C24.6938 9.22341 24.7113 9.69969 24.7191 10.1382C23.0092 10.9302 21.1167 11.7359 21.1167 13.9715C21.1167 15.1286 21.9494 16 23.0355 16C25.4183 16 25.9614 13.4794 25.9835 10.552C26.7592 10.2145 27.337 9.95479 28.0036 9.6245C28.5737 10.3395 29.3483 10.6976 30.0591 10.6976C31.4035 10.6976 32.4132 9.98396 33.2243 8.53577C33.3679 9.63803 33.6536 10.6976 34.2379 10.6976C35.3037 10.6976 35.5193 5.11249 36.312 5.11249C36.9194 5.11249 36.4203 11.156 38.0234 11.156C39.3957 11.156 39.6534 5.83773 40.3211 5.83773C40.7947 5.83773 40.8312 10.6987 42.3249 10.6987C43.0601 10.6987 43.8577 9.81389 44.257 7.95863C44.4446 9.19266 45.0662 10.6987 46.2808 10.6987C46.9894 10.6987 47.5987 9.98009 48.0689 9.02558C48.1982 10.008 48.4763 10.6987 49.012 10.6987C50.4087 10.6987 50.3618 5.12497 51.467 5.12497C52.3293 5.12497 52.0621 10.6987 54.1147 10.6987C55.0923 10.6987 55.5544 9.86449 55.8298 8.81774C56.2076 10.3575 56.818 10.6987 57.3197 10.6987C57.6373 10.6987 57.8778 10.5867 58.1927 10.2101C56.6053 9.51979 56.7393 7.00869 56.7393 5.38727" fill-rule="evenodd" clip-rule="evenodd" fill="#FFFFFF"/>
+</g>
+<path d="M71.5882 6.66242C71.554 4.89659 70.7152 3.40535 69.4229 2.21612C68.4413 1.31678 67.2747 0.635462 66.0518 0.121224C65.9535 0.0799378 65.8546 0.0395297 65.7552 0.000351375L65.7547 0C64.2492 1.80818 59.0352 3.15763 59.0352 6.94703C59.0352 8.42931 59.9691 9.81425 61.3403 10.3703C62.1344 10.6714 62.9296 10.6881 63.7256 10.4198C64.4324 10.1876 65.0142 9.74784 65.4982 9.21165C67.0289 7.51538 67.6524 4.88288 69.5313 4.88288C71.2501 4.88288 71.4818 6.11041 71.591 6.77398C71.591 6.77205 71.5905 6.72602 71.5882 6.66242" fill-rule="evenodd" clip-rule="evenodd" fill="#FFFFFF"/>
+<path d="M44.7511 2.71619C45.2088 2.70038 45.5282 2.30736 45.5299 1.83881C45.532 1.37007 45.216 1.00324 44.7585 1.01905C44.3006 1.03468 43.9279 1.4277 43.9258 1.89625C43.9235 2.36481 44.2932 2.732 44.7511 2.71619" fill-rule="evenodd" clip-rule="evenodd" fill="#FFFFFF"/>
+<path d="M56.1265 2.95406C56.5434 2.93878 56.8826 2.56474 56.8845 2.11832C56.8864 1.67189 56.55 1.32228 56.133 1.33739C55.7161 1.3525 55.3768 1.72671 55.375 2.17313C55.3733 2.61938 55.7096 2.96917 56.1265 2.95406" fill-rule="evenodd" clip-rule="evenodd" fill="#FFFFFF"/>
+</svg></a>
+  <ul id="nav-links">
+    <li><a href="/#industries">Industries</a></li><li><a href="/#work" aria-current="true" style="color:#fff;background:rgba(255,255,255,.12)">Our work</a></li><li><a href="/#approach">Our approach</a></li><li><a href="/#team">Our team</a></li><li><a href="/#offers">Offers</a></li><li><a href="/#contact">Bring us in</a></li>
+    <li><a class="cta" href="/#contact">Chat to us</a></li>
+  </ul>
+  <button class="menu-btn" aria-expanded="false" aria-label="Open menu" aria-controls="nav-links"><i></i><i></i><i></i></button>
+</header>
+
+<main id="app"></main>
+
+<footer class="footer"><div class="wrap">
+  <a class="brand" href="/" aria-label="AI&amp;DF, developed by Capgemini Invent. Home"><b>AI&amp;DF</b><i></i><svg class="cgi" role="img" aria-label="Capgemini Invent" focusable="false" width="105" height="16" viewBox="0 0 105 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="cgi-mask-nav" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="100" y="2" width="5" height="9">
+<path d="M100.68 2.05176H104.667V10.6803H100.68V2.05176Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+</mask>
+<g mask="url(#cgi-mask-nav)">
+<path d="M101.331 2.1929L102.183 2.05176L102.182 4.06926L104.491 4.06996L104.491 4.60841C104.491 4.97787 104.192 5.27728 103.824 5.2771L102.182 5.27659L102.181 7.92837C102.181 8.45143 102.264 8.82504 102.429 9.04903C102.595 9.27303 102.876 9.38528 103.273 9.38546C103.546 9.38546 103.788 9.35674 103.999 9.29863C104.21 9.24051 104.378 9.18654 104.502 9.1369L104.656 9.87807C104.713 10.1541 104.547 10.4274 104.276 10.5035L104.067 10.5623C103.786 10.641 103.454 10.6803 103.074 10.6803C102.611 10.6801 102.224 10.6179 101.914 10.4931C101.603 10.3684 101.357 10.1879 101.175 9.95141C100.993 9.71462 100.865 9.42818 100.791 9.0921C100.717 8.75585 100.68 8.37221 100.68 7.9403L100.681 2.96105C100.681 2.58 100.956 2.255 101.331 2.1929" fill-rule="evenodd" clip-rule="evenodd" fill="#FFFFFF"/>
+</g>
+<path d="M92.4508 6.63532C92.4508 6.42862 92.4218 6.23213 92.3642 6.04601C92.3066 5.8599 92.2223 5.69852 92.1109 5.56222C91.9994 5.42557 91.8635 5.31816 91.703 5.23946C91.5423 5.16076 91.3502 5.12132 91.1278 5.12132C90.8967 5.12115 90.6948 5.16456 90.5215 5.25157C90.3486 5.33823 90.2021 5.45187 90.0824 5.59249C89.9631 5.73329 89.8701 5.89449 89.8041 6.07628C89.7379 6.25842 89.6929 6.44453 89.6681 6.63445L92.4508 6.63532ZM88.1094 7.30401C88.1095 6.73322 88.1944 6.23299 88.363 5.80282C88.5323 5.37282 88.7573 5.01512 89.0377 4.72989C89.3179 4.4445 89.6398 4.22967 90.0027 4.08489C90.3655 3.94064 90.7364 3.86799 91.1159 3.86816C92.0064 3.86834 92.7006 4.14595 93.1993 4.70014C93.6981 5.25451 93.9476 6.08182 93.9472 7.18173C93.9472 7.26458 93.945 7.35763 93.9407 7.46072C93.9364 7.56433 93.9303 7.65739 93.9224 7.7399L89.6551 7.73868C89.6962 8.25984 89.8796 8.6632 90.2052 8.9486C90.5307 9.23417 91.0028 9.37687 91.6213 9.37704C91.9839 9.37722 92.3159 9.34418 92.6166 9.27828C92.692 9.26167 92.7634 9.24472 92.8306 9.22777C93.1018 9.15893 93.3725 9.34453 93.4172 9.62179L93.5256 10.2957C93.4432 10.3372 93.3298 10.3806 93.1855 10.4259C93.0411 10.4714 92.8763 10.5128 92.6908 10.5498C92.5053 10.587 92.3052 10.6179 92.0908 10.6427C91.8761 10.6676 91.6578 10.6797 91.4354 10.6797C90.8666 10.6795 90.3719 10.5946 89.9512 10.4249C89.5306 10.2554 89.1846 10.0196 88.9125 9.71745C88.6404 9.41562 88.4385 9.05982 88.307 8.65023C88.1751 8.24081 88.1092 7.7923 88.1094 7.30401V7.30401Z" fill-rule="evenodd" clip-rule="evenodd" fill="#FFFFFF"/>
+<path d="M75.6503 2.19299C75.6502 2.47511 75.559 2.6991 75.3771 2.86515C75.195 3.0312 74.9798 3.11388 74.7315 3.11388C74.4753 3.11371 74.2556 3.03085 74.0737 2.8648C73.892 2.69858 73.8008 2.47459 73.8008 2.1923C73.801 1.90171 73.8923 1.67374 74.0741 1.50769C74.2561 1.34164 74.4758 1.25862 74.732 1.25879C74.9803 1.25879 75.1955 1.34199 75.3774 1.50804C75.5593 1.67426 75.6503 1.90223 75.6503 2.19299" fill-rule="evenodd" clip-rule="evenodd" fill="#FFFFFF"/>
+<path d="M75.4874 10.6096H75.0679C74.4703 10.6094 73.9862 10.123 73.9863 9.52368L73.9879 4.09766L74.4977 4.09783C75.0452 4.098 75.4892 4.5434 75.489 5.09275L75.4874 10.6096" fill-rule="evenodd" clip-rule="evenodd" fill="#FFFFFF"/>
+<path d="M87.1157 4.10271C86.7139 4.10254 86.6079 4.31443 86.4444 4.75705L85.1704 8.43419L83.8428 4.82693C83.6793 4.35265 83.5493 4.10548 83.1476 4.10565L82.4058 4.10254L82.0391 4.10583L84.2876 9.9577C84.4947 10.3964 84.6304 10.6091 85.0323 10.6089L85.7835 10.603L88.2535 4.10358L87.1157 4.10271" fill-rule="evenodd" clip-rule="evenodd" fill="#FFFFFF"/>
+<path d="M81.7196 5.71787C81.6326 5.34737 81.4831 5.03066 81.2715 4.76827C81.0598 4.50588 80.7753 4.30195 80.4182 4.15613C80.0611 4.01049 79.6171 3.9375 79.0857 3.9375C78.5211 3.9375 78.0064 3.97503 77.5415 4.04993C77.0765 4.125 76.6986 4.20404 76.4082 4.28742V9.93969C76.408 10.309 76.7065 10.6087 77.0748 10.6087H77.0848V10.6089H77.9152V5.33664C78.0148 5.32021 78.1683 5.29928 78.3759 5.27437C78.5833 5.24929 78.7826 5.23684 78.9737 5.23684C79.2309 5.23684 79.4487 5.2723 79.6275 5.34304C79.8059 5.41379 79.947 5.52639 80.0509 5.68033C80.1546 5.83445 80.2294 6.03457 80.2751 6.28001C80.3206 6.52563 80.3437 6.82348 80.3437 7.17323V9.77277H80.3442V9.93969C80.3441 10.309 80.6425 10.6087 81.0108 10.6087V10.6089H81.8505V6.93591C81.8505 6.4945 81.8069 6.08854 81.7196 5.71787" fill-rule="evenodd" clip-rule="evenodd" fill="#FFFFFF"/>
+<path d="M99.919 5.71787C99.832 5.34737 99.6825 5.03066 99.4707 4.76827C99.2592 4.50588 98.9745 4.30195 98.6176 4.15613C98.2605 4.01049 97.8165 3.9375 97.2851 3.9375C96.7203 3.9375 96.2058 3.97503 95.7409 4.04993C95.2757 4.125 94.898 4.20404 94.6074 4.28742V9.93969C94.6072 10.309 94.9059 10.6087 95.274 10.6087H95.2842V10.6089H96.1146V5.33664C96.2142 5.32021 96.3675 5.29928 96.5751 5.27437C96.7827 5.24929 96.982 5.23684 97.1729 5.23684C97.4301 5.23684 97.6482 5.2723 97.8269 5.34304C98.0052 5.41379 98.1464 5.52639 98.2502 5.68033C98.354 5.83445 98.4286 6.03457 98.4745 6.28001C98.52 6.52563 98.5429 6.82348 98.5429 7.17323V9.77277H98.5435V9.93969C98.5433 10.309 98.8419 10.6087 99.2102 10.6087V10.6089H100.05V6.93591C100.05 6.4945 100.006 6.08854 99.919 5.71787" fill-rule="evenodd" clip-rule="evenodd" fill="#FFFFFF"/>
+<path d="M68.7948 9.57525C70.3638 9.57525 71.5764 8.29343 71.5915 6.77391C71.4822 6.11017 71.2507 4.88281 69.5317 4.88281C67.6529 4.88281 67.0295 7.51514 65.4986 9.21158C65.375 10.177 64.4647 11.0405 63.3262 11.186C63.6052 11.4781 64.2251 11.6359 64.9657 11.6359C66.3203 11.6359 67.9614 11.2271 68.8196 10.3778C67.6741 10.3925 66.9373 9.65519 66.8651 8.63269C67.4243 9.31119 68.055 9.57525 68.7948 9.57525" fill-rule="evenodd" clip-rule="evenodd" fill="#FFFFFF"/>
+<mask id="mask1_368_4008" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="0" width="59" height="16">
+<path d="M0 0.199219H58.1926V16H0V0.199219Z" fill-rule="evenodd" clip-rule="evenodd" fill="white"/>
+</mask>
+<g mask="url(#mask1_368_4008)">
+<path d="M29.5464 4.82806C30.0258 4.82806 30.3009 5.26974 30.2532 5.90555C30.1973 6.65187 29.6556 7.50483 28.7137 8.17666C28.2208 6.77397 28.5875 4.82806 29.5464 4.82806M23.1354 14.9573C22.6421 14.9573 22.3818 14.4889 22.3818 13.9577C22.3818 12.5284 23.4289 11.7698 24.7196 11.1185C24.6602 14.2433 23.9365 14.9573 23.1354 14.9573M56.7393 5.38727C56.7393 4.55117 56.6893 3.99284 56.1432 3.99284C55.8945 3.99284 55.7735 4.0415 55.5551 4.11459C55.7485 6.94123 55.1109 9.43019 54.3337 9.43019C53.3138 9.43019 53.823 3.37213 51.6614 3.37213C49.6695 3.37213 49.3834 8.20776 49.1575 8.20776C49.0027 8.20776 48.9794 6.93806 48.9873 5.9702C49.0712 5.50586 49.1156 5.0893 49.1156 4.77289C49.1156 4.3226 48.9336 3.54343 47.9134 3.93293C47.9493 7.39063 47.2579 9.48131 46.4807 9.48131C45.339 9.48131 45.327 6.34582 45.327 5.48126C45.327 4.63761 45.3875 3.5097 44.1368 3.91149C43.9494 6.92822 43.1614 9.20443 42.6644 9.20443C41.9222 9.20443 42.0716 3.99354 40.4673 3.99354C39.027 3.99354 38.5812 8.92878 38.281 8.92878C37.743 8.92878 38.4485 3.37213 36.3671 3.37213C35.2755 3.37213 34.8414 5.22792 34.4139 7.30384C34.3308 7.70687 34.2435 7.71847 34.2297 7.26484C34.2184 6.89151 34.2155 6.47952 34.2195 6.10144C34.745 4.01427 34.1036 3.24336 33.139 3.79976C33.4501 7.65083 31.6866 9.53367 30.3326 9.53367C29.8432 9.53367 29.4591 9.32513 29.1716 8.99554C30.7945 7.99869 31.5157 6.85321 31.5157 5.73583C31.5157 4.52306 30.8215 3.82506 29.6672 3.82506C28.0573 3.82506 27.1571 5.48689 27.1571 6.89853C27.1571 7.65838 27.2982 8.30439 27.5319 8.83637C26.9788 9.10095 26.4568 9.32952 25.9717 9.55194C25.93 8.09865 25.7659 6.57246 25.6411 5.16503C24.7846 4.92925 24.5346 5.34177 24.468 6.10671C24.3162 7.85058 23.6713 8.93352 23.1014 8.93352C22.6723 8.93352 22.4107 8.41032 22.3792 7.85357C22.22 5.05786 24.4847 4.28026 25.669 4.68505C25.9153 4.06944 25.645 3.62495 24.5767 3.62495C23.2809 3.62495 22.3119 4.41449 21.6017 5.4261C21.1276 6.10162 20.5801 6.58036 19.8523 7.15961C19.8709 6.99235 19.8805 6.82615 19.8805 6.66259C19.8805 4.69032 18.815 3.82506 17.7973 3.82506C16.9548 3.82506 16.4252 4.33192 16.1186 5.10758C16.0427 4.32963 15.8883 3.99354 15.4365 3.99354C15.2421 3.99354 14.9748 4.04853 14.6861 4.18803C14.8179 4.62321 14.8696 5.58615 14.8696 6.22073C14.8696 8.59181 14.1917 9.65454 13.5395 9.65454C12.7937 9.65454 12.6756 6.84214 12.6134 5.7476C12.5173 5.71458 12.4119 5.68032 12.248 5.68032C11.5738 5.68032 11.486 6.58809 11.3197 7.42278C11.1354 8.3469 10.6036 9.51048 9.81666 9.51048C9.34126 9.51048 9.0443 9.05018 9.00661 8.22392C8.92966 6.54751 10.321 4.56101 12.4987 5.17873C12.7843 4.51112 12.3364 4.00268 11.4326 4.00268C9.84103 4.00268 8.52525 5.19682 7.95185 6.60988C7.36898 7.90452 6.34893 9.80686 4.27463 9.80686C2.80984 9.80686 1.68917 8.52768 1.68917 5.84072C1.68917 3.52463 3.14607 1.3245 4.70025 1.3245C5.78762 1.3245 6.0397 2.39637 5.94381 3.40235C6.50617 3.85615 7.43069 3.43485 7.43069 2.30255C7.43069 1.52215 6.79839 0.199219 4.7581 0.199219C2.23171 0.199219 0 2.72297 0 6.04118C0 9.25275 1.62694 11.1512 3.92929 11.1512C5.38199 11.1512 6.75281 10.3206 7.69907 8.78717C7.9366 10.1294 8.84902 10.6941 9.53286 10.6941C10.6399 10.6941 11.3628 9.97623 11.7574 9.00397C12.004 9.97816 12.5241 10.6976 13.3868 10.6976C13.9951 10.6976 14.4694 10.3894 14.827 9.89365C14.6856 13.2784 14.5062 15.4362 16.502 15.0113C16.1936 14.0495 16.0953 12.2972 16.0953 10.7247C16.0953 6.42049 16.8037 5.0041 17.6916 5.0041C18.3347 5.0041 18.5428 5.82614 18.5428 6.70247C18.5428 7.17208 18.4983 7.71126 18.3792 8.19897C17.2871 8.88784 16.4163 9.43212 16.4163 10.1243C16.4163 10.6716 16.8209 10.7225 17.1716 10.7225C18.0101 10.7225 19.0177 9.89875 19.5751 8.34374C20.0623 8.04841 20.5508 7.70968 21.0185 7.24885C21.0024 7.40645 20.9933 7.56579 20.9933 7.7269C20.9933 9.27102 21.668 10.2027 22.744 10.2027C23.587 10.2027 24.2196 9.60412 24.6658 8.70618C24.6938 9.22341 24.7113 9.69969 24.7191 10.1382C23.0092 10.9302 21.1167 11.7359 21.1167 13.9715C21.1167 15.1286 21.9494 16 23.0355 16C25.4183 16 25.9614 13.4794 25.9835 10.552C26.7592 10.2145 27.337 9.95479 28.0036 9.6245C28.5737 10.3395 29.3483 10.6976 30.0591 10.6976C31.4035 10.6976 32.4132 9.98396 33.2243 8.53577C33.3679 9.63803 33.6536 10.6976 34.2379 10.6976C35.3037 10.6976 35.5193 5.11249 36.312 5.11249C36.9194 5.11249 36.4203 11.156 38.0234 11.156C39.3957 11.156 39.6534 5.83773 40.3211 5.83773C40.7947 5.83773 40.8312 10.6987 42.3249 10.6987C43.0601 10.6987 43.8577 9.81389 44.257 7.95863C44.4446 9.19266 45.0662 10.6987 46.2808 10.6987C46.9894 10.6987 47.5987 9.98009 48.0689 9.02558C48.1982 10.008 48.4763 10.6987 49.012 10.6987C50.4087 10.6987 50.3618 5.12497 51.467 5.12497C52.3293 5.12497 52.0621 10.6987 54.1147 10.6987C55.0923 10.6987 55.5544 9.86449 55.8298 8.81774C56.2076 10.3575 56.818 10.6987 57.3197 10.6987C57.6373 10.6987 57.8778 10.5867 58.1927 10.2101C56.6053 9.51979 56.7393 7.00869 56.7393 5.38727" fill-rule="evenodd" clip-rule="evenodd" fill="#FFFFFF"/>
+</g>
+<path d="M71.5882 6.66242C71.554 4.89659 70.7152 3.40535 69.4229 2.21612C68.4413 1.31678 67.2747 0.635462 66.0518 0.121224C65.9535 0.0799378 65.8546 0.0395297 65.7552 0.000351375L65.7547 0C64.2492 1.80818 59.0352 3.15763 59.0352 6.94703C59.0352 8.42931 59.9691 9.81425 61.3403 10.3703C62.1344 10.6714 62.9296 10.6881 63.7256 10.4198C64.4324 10.1876 65.0142 9.74784 65.4982 9.21165C67.0289 7.51538 67.6524 4.88288 69.5313 4.88288C71.2501 4.88288 71.4818 6.11041 71.591 6.77398C71.591 6.77205 71.5905 6.72602 71.5882 6.66242" fill-rule="evenodd" clip-rule="evenodd" fill="#FFFFFF"/>
+<path d="M44.7511 2.71619C45.2088 2.70038 45.5282 2.30736 45.5299 1.83881C45.532 1.37007 45.216 1.00324 44.7585 1.01905C44.3006 1.03468 43.9279 1.4277 43.9258 1.89625C43.9235 2.36481 44.2932 2.732 44.7511 2.71619" fill-rule="evenodd" clip-rule="evenodd" fill="#FFFFFF"/>
+<path d="M56.1265 2.95406C56.5434 2.93878 56.8826 2.56474 56.8845 2.11832C56.8864 1.67189 56.55 1.32228 56.133 1.33739C55.7161 1.3525 55.3768 1.72671 55.375 2.17313C55.3733 2.61938 55.7096 2.96917 56.1265 2.95406" fill-rule="evenodd" clip-rule="evenodd" fill="#FFFFFF"/>
+</svg></a>
+  <nav><a href="#">Privacy</a><a href="#">Terms</a><span>© 2026 Capgemini Invent</span></nav>
+</div></footer>
+
+<!--
+  ============================================================
+  CONTENT. One object per case study — this is the shape of a
+  Supabase row (case_studies). Each Word style maps to a block:
+    Title -> title · Subtitle -> standfirst · Heading 1 -> section
+    Normal -> p · List Bullet -> list · Quote -> quote
+    Caption -> figure.caption · Stats table -> stats
+  In production, replace this with a fetch (see loadCaseStudy).
+  ============================================================
+-->
+<script type="application/json" id="case-study-data">
+{
+  "slug": "change-ai-tool",
+  "title": "The Change AI Tool",
+  "standfirst": "A human-centred assistant that helps organisations move through complex change, with real-time guidance, communications and change-readiness insight.",
+  "tags": ["Change management", "Agentic AI"],
+  "status": "Published",
+  "hero_image": "",
+  "details": [
+    {"label": "Client", "value": "[Client or sector]"},
+    {"label": "When", "value": "December 2025"},
+    {"label": "Duration", "value": "[e.g. 2 weeks]"},
+    {"label": "Offer", "value": "[IGNITE phase]"},
+    {"label": "Team", "value": "[3 people]"}
+  ],
+  "sections": [
+    {"heading": "The challenge", "blocks": [
+      {"type": "p", "text": "[Two or three short paragraphs. What was the problem, who felt it, and why it mattered now? Keep sentences short and avoid jargon.]"},
+      {"type": "p", "text": "Large transformations stall when people don’t understand what’s changing or why. Change teams spend weeks on readiness surveys and comms drafts that are out of date by the time they land."},
+      {"type": "quote", "text": "[A short quote from the client or a user, one or two lines.]", "attribution": "[Name], [Role], [Organisation]"}
+    ]},
+    {"heading": "What we built", "blocks": [
+      {"type": "p", "text": "[Describe the solution in plain language. What does someone actually see and do? One idea per paragraph.]"},
+      {"type": "list", "items": ["Real-time guidance for change leads", "Communications drafted for each audience", "Sentiment analysis from behavioural feedback", "Change-readiness scores by team"]}
+    ]},
+    {"heading": "How it works", "blocks": [
+      {"type": "p", "text": "[One paragraph, then a figure. Use the Agent flow or UI snippet from the Assets kit.]"},
+      {"type": "figure", "src": "", "alt": "Agent flow diagram", "caption": "Figure 1 · [Short caption describing what the figure shows.]"}
+    ]},
+    {"heading": "Results", "blocks": [
+      {"type": "p", "text": "[Lead with the outcome. Use real numbers only; if it’s too early, say what you’re measuring.]"},
+      {"type": "stats", "items": [
+        {"value": "[2×]", "label": "[faster comms turnaround]"},
+        {"value": "[70%]", "label": "[less survey admin]"},
+        {"value": "[4]", "label": "[teams piloting]"}
+      ]}
+    ]},
+    {"heading": "What’s next", "blocks": [
+      {"type": "p", "text": "[What happens after the PoC: pilot, scale, or lessons learned. End with one clear sentence.]"}
+    ]}
+  ],
+  "team": ["Ridwan", "Alex", "Sam"],
+  "related": [
+    {"slug": "gov-prototype", "title": "Gov prototype by prompt", "meta": "Aug 2025 · GDS prototyping", "tags": ["Public sector", "Rapid prototyping"], "image": ""},
+    {"slug": "insurance-slm", "title": "An insurance policy language model", "meta": "Dec 2025 · SLM experiment", "tags": ["Insurance", "Fine-tuned SLM"], "image": ""},
+    {"slug": "ucd-enterprise", "title": "UCD Enterprise: shared needs, surfaced", "meta": "May 2025 · NHS / DEFRA", "tags": ["Health & environment", "Research synthesis"], "image": ""}
+  ]
+}
+</script>
+
+<script>
+/* ---------- helpers ---------- */
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slugify = s => String(s).toLowerCase().replace(/[’']/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const initials = n => String(n).split(/\s+/).map(w => w[0]).join('').slice(0,2).toUpperCase();
+
+/* ---------- data source ----------
+   Production: GET /api/case-studies/:slug (Supabase row, status = published).
+   Here: falls back to the embedded JSON above. */
+async function loadCaseStudy(){
+  const slug = new URLSearchParams(location.search).get('slug');
+  if (slug && window.CASE_STUDY_API){
+    try { const r = await fetch(`${window.CASE_STUDY_API}/${encodeURIComponent(slug)}`); if (r.ok) return r.json(); } catch(e){}
+  }
+  return JSON.parse(document.getElementById('case-study-data').textContent);
+}
+
+/* ---------- block renderers (one per Word style) ---------- */
+const blocks = {
+  p:      b => `<p class="t-body">${esc(b.text)}</p>`,
+  list:   b => `<ul>${(b.items||[]).map(i => `<li class="t-list">${esc(i)}</li>`).join('')}</ul>`,
+  quote:  b => `<blockquote><p class="t-quote">“${esc(b.text).replace(/^“|”$/g,'')}”</p>${b.attribution ? `<p class="t-attr">${esc(b.attribution)}</p>` : ''}</blockquote>`,
+  figure: b => `<figure><div class="frame">${b.src ? `<img src="${esc(b.src)}" alt="${esc(b.alt)}" loading="lazy">` : `<span class="t-caption">Figure · 1600×900</span>`}</div>${b.caption ? `<figcaption class="t-caption">${esc(b.caption)}</figcaption>` : ''}</figure>`,
+  stats:  b => `<div class="stats">${(b.items||[]).map(s => `<div class="stat"><span class="t-stat">${esc(s.value)}</span><span class="t-statlabel">${esc(s.label)}</span></div>`).join('')}</div>`
+};
+
+function render(cs){
+  document.title = `${cs.title} · AI&DF Lab`;
+  const secs = (cs.sections||[]).filter(s => s.heading);
+  const lastIdx = secs.length - 1;
+
+  document.getElementById('app').innerHTML = `
+  <section class="header"><div class="wrap">
+    <a class="back" href="/#work">←&nbsp; All work</a>
+    <div class="banner">
+      <div>
+        <div class="tags">${(cs.tags||[]).map(t => `<span class="tag">${esc(t)}</span>`).join('')}${cs.status ? `<span class="tag status">${esc(cs.status)}</span>` : ''}</div>
+        <h1 class="t-title">${esc(cs.title)}</h1>
+        ${cs.standfirst ? `<p class="t-standfirst">${esc(cs.standfirst)}</p>` : ''}
+        ${(cs.details||[]).length ? `<dl class="meta">${cs.details.map(d => `<div><dt class="t-metal">${esc(d.label)}</dt><dd class="t-metav">${esc(d.value)}</dd></div>`).join('')}</dl>` : ''}
+      </div>
+      <div class="hero-visual">${cs.hero_image ? `<img src="${esc(cs.hero_image)}" alt="">` : `<span class="ph">Hero image · 1648×1120</span>`}</div>
+    </div>
+  </div></section>
+
+  <section class="body"><div class="wrap">
+    <nav class="toc" aria-label="On this page"><h4>On this page</h4>
+      ${secs.map(s => `<a href="#${slugify(s.heading)}">${esc(s.heading)}</a>`).join('')}
+    </nav>
+    <article>
+      ${secs.map((s,i) => `<section class="sec" id="${slugify(s.heading)}">
+        <h2 class="t-heading">${esc(s.heading)}</h2>
+        ${(s.blocks||[]).map(b => (blocks[b.type]||(()=>''))(b)).join('')}
+        ${i === lastIdx && (cs.team||[]).length ? `<div class="team"><div class="avs">${cs.team.map(n => `<span class="av" title="${esc(n)}">${esc(initials(n))}</span>`).join('')}</div><span class="t-caption">Built by ${esc(cs.team.join(', ').replace(/, ([^,]*)$/,' and $1'))} from the Lab</span></div>` : ''}
+      </section>`).join('')}
+    </article>
+  </div></section>
+
+  ${(cs.related||[]).length ? `<section class="more"><div class="wrap">
+    <h2>More from the Lab</h2>
+    <div class="cards">${cs.related.slice(0,3).map(r => `
+      <a class="card" href="?slug=${encodeURIComponent(r.slug)}">
+        <div class="thumb">${r.image ? `<img src="${esc(r.image)}" alt="" loading="lazy">` : ''}</div>
+        <div class="in">
+          <div class="ctags">${(r.tags||[]).map(t => `<span class="ctag">${esc(t)}</span>`).join('')}</div>
+          <h3>${esc(r.title)}</h3>
+          <p class="cmeta">${esc(r.meta)}</p>
+          <span class="btn">Read case study <span aria-hidden="true">→</span></span>
+        </div>
+      </a>`).join('')}</div>
+  </div></section>` : ''}`;
+
+  // contents: highlight current section
+  const links = [...document.querySelectorAll('.toc a')];
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+  }), {rootMargin: '-30% 0px -60% 0px'});
+  document.querySelectorAll('.sec').forEach(s => io.observe(s));
+  links[0] && links[0].classList.add('on');
+}
+
+loadCaseStudy().then(render);
+
+/* mobile menu */
+(() => {
+  const nav = document.querySelector('.nav'), btn = nav.querySelector('.menu-btn');
+  const set = o => { nav.classList.toggle('open', o); btn.setAttribute('aria-expanded', o); btn.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); };
+  btn.addEventListener('click', () => set(!nav.classList.contains('open')));
+  nav.querySelectorAll('ul a').forEach(a => a.addEventListener('click', () => set(false)));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+})();
+</script>
+</body>
+</html>
+
+</body></html>
